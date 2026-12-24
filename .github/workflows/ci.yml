@@ -20,7 +20,9 @@ jobs:
 
   integration:
     needs: lint-unit
-    runs-on: ubuntu-latest
+    # Dokken shares its host kernel. Ubuntu 26.04's AppArmor profile blocks
+    # the state file lock required by Fedora's Transmission 4.1 daemon.
+    runs-on: ${{ matrix.os == 'fedora-latest' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       matrix:
         os:
